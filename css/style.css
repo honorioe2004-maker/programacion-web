@@ -1,0 +1,167 @@
+/* = SELECTOR UNIVERSAL (*) = */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* = SELECTOR DE ETIQUETA = */
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 22px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 8px;
+    font-family: 'Georgia', serif;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+/* = SELECTOR POR ID (#id) = */
+#titulo-principal, #titulo-contenido, #titulo-contacto {
+    color: #f8fafc;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 8px;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.5px;
+}
+
+/* = SELECTOR POR CLASE (.clase) = */
+.contenedor-principal {
+    width: 100%;
+    max-width: 800px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    margin-top: 15px;
+}
+
+.navegacion {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-formulario, .tarjeta-contenido, .tarjeta-contacto {
+    background-color: #0f172a;
+    border: 1px solid #475569;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.grupo-campo {
+    border: 2px solid #334155;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #1e293b;
+}
+
+.grupo-campo legend {
+    color: #38bdf8;
+    font-weight: bold;
+    padding: 0 10px;
+    font-size: 16px;
+}
+
+/* = SELECTOR DESCENDENTE = */
+.navegacion a {
+    color: #94a3b8;
+    font-size: 15px;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* = SELECTOR HIJO DIRECTO (>) = */
+.contenedor-hijos > p {
+    background-color: #1e293b;
+    padding: 12px;
+    border-left: 4px solid #1428dd;
+    color: #d1fae5;
+    margin-top: 10px;
+}
+
+/* = SELECTOR ADYACENTE (+) = */
+.ref-hermano + p {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+/* = SELECTOR GENERAL DE HERMANOS (~) = */
+.ref-hermano ~ p {
+    margin-left: 10px;
+    font-style: italic;
+}
+
+/* = SELECTOR POR ATRIBUTO  = */
+input[type="text"], input[type="email"] {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px 14px;
+    margin: 8px 0 15px 0;
+    border-radius: 6px;
+    display: block;
+    font-size: 14px;
+}
+
+input[required] {
+    border-left: 3px solid #38bdf8;
+}
+
+/* = SELECTORES COMBINADOS = */
+nav.navegacion a.activo {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+nav.navegacion a:hover {
+    color: #38bdf8;
+}
+
+.tarjeta-formulario form button.btn-enviar {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease;
+}
+
+.tarjeta-formulario form button.btn-enviar:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+}
