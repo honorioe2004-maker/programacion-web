@@ -1,0 +1,227 @@
+/* Reseteo básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  background-color: #f4f1ea;
+  overflow: hidden; /* Evita scroll para encajar en el 100% del viewport */
+}
+
+/* =========================================
+   PARTE 1: ESTRUCTURA GENERAL CON CSS GRID
+   ========================================= */
+.grid-container {
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  padding: 1.5vh;
+  gap: 1.5vh;
+  
+  /* 4 columnas y 3 filas proporcionales usando fr */
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  
+  /* Distribución exacta según la imagen de referencia */
+  grid-template-areas:
+    "item1 item2 item2 item7"
+    "item1 item3 item4 item8"
+    "item1 item5 item6 item8";
+}
+
+/* Asignación de áreas */
+.item-1 { grid-area: item1; background-color: #2c1e16; color: #f4f1ea; }
+.item-2 { grid-area: item2; background-color: #d4a373; color: #1f140e; }
+.item-3 { grid-area: item3; background-color: #e9edc9; overflow: hidden; }
+.item-4 { grid-area: item4; background-color: #faedcd; color: #2c1e16; }
+.item-5 { grid-area: item5; background-color: #ccd5ae; color: #1f140e; }
+.item-6 { grid-area: item6; background-color: #e07a5f; color: #ffffff; }
+.item-7 { grid-area: item7; background-color: #3d405b; overflow: hidden; }
+.item-8 { grid-area: item8; background-color: #f2cc8f; color: #1f140e; }
+
+.item {
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   PARTE 2: CONTENIDO INTERNO CON FLEXBOX
+   ========================================= */
+
+/* Item 1 */
+.item-1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu a {
+  color: #d4a373;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.badge {
+  font-size: 0.85rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Item 2 */
+.item-2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 5%;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.hero-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background-color: #2c1e16;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Item 3 */
+.item-3 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Item 4 */
+.item-4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 8%;
+}
+
+.feature-article h2 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+
+/* Item 5 */
+.item-5 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8%;
+}
+
+.drinks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style-position: inside;
+  font-size: 0.95rem;
+}
+
+/* Item 6 */
+.item-6 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8%;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style-position: inside;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Item 7 */
+.item-7 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* display: block; */
+}
+
+/* Item 8 */
+.item-8 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10%;
+}
+
+.club-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+}
+
+.club-form input,
+.club-form select,
+.club-form button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #2c1e16;
+  font-size: 0.95rem;
+}
+
+.club-form button {
+  background-color: #2c1e16;
+  color: #f4f1ea;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: auto; /* Empuja el botón hacia abajo usando flex */
+}
