@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #090d16;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Orbes de luz ambiental modernos */
+.luz {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.luz-1 {
+  width: 380px;
+  height: 380px;
+  background: rgba(99, 102, 241, 0.25);
+  top: -80px;
+  left: -80px;
+}
+
+.luz-2 {
+  width: 350px;
+  height: 350px;
+  background: rgba(16, 185, 129, 0.18);
+  bottom: -80px;
+  right: -60px;
+}
+
+/* Contenedor principal estilo Glassmorphism */
+.contenedor {
+  position: relative;
+  z-index: 1;
+  background: rgba(17, 24, 39, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2.5rem;
+  border-radius: 22px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+  width: 100%;
+  max-width: 550px;
+  animation: aparecer 0.5s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.insignia {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.encabezado h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, #ffffff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.4rem;
+}
+
+.encabezado p {
+  font-size: 0.92rem;
+  color: #94a3b8;
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 500px) {
+  .fila-doble {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .contenedor {
+    padding: 1.75rem;
+  }
+}
+
+.grupo-campo {
+  margin-bottom: 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label,
+.titulo-grupo {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+input[type="text"],
+select,
+textarea {
+  padding: 0.78rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #f8fafc;
+  background-color: rgba(15, 23, 42, 0.65);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background-color: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+/* Tarjetas interactivas para Radio y Checkbox */
+.opciones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+@media (max-width: 500px) {
+  .opciones-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tarjeta-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background-color: rgba(15, 23, 42, 0.55);
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+  user-select: none;
+}
+
+.tarjeta-opcion:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+  background-color: rgba(30, 41, 59, 0.65);
+}
+
+.tarjeta-opcion:has(input:checked) {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.18);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+}
+
+.tarjeta-opcion input[type="radio"],
+.tarjeta-opcion input[type="checkbox"] {
+  accent-color: #6366f1;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Botón principal con degradado */
+.btn-enviar {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.45);
+  transition: all 0.2s ease;
+}
+
+.btn-enviar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px -5px rgba(79, 70, 229, 0.6);
+  filter: brightness(1.06);
+}
+
+.btn-enviar:active {
+  transform: translateY(0);
+}
+
+/* Aviso visual al enviar */
+.estado-envio {
+  margin-top: 1.2rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.oculto {
+  display: none;
+}
